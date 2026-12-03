@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bài viết | Global Galaxy</title>
+<meta name="description" content="Kiến thức thiết bị và vận hành khách sạn từ Global Galaxy.">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="blog">
+<div id="site-header"></div>
+<main id="main"></main>
+<div id="site-footer"></div>
+<script src="data/site.js"></script><script src="data/products.js"></script><script src="data/posts.js"></script><script src="data/projects.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const slug = new URLSearchParams(location.search).get('slug');
+  const p = GG_POSTS.find(x => x.slug === slug) || GG_POSTS[0];
+  document.title = p.title + ' | Global Galaxy';
+  const tmp = document.createElement('div'); tmp.innerHTML = p.body;
+  const heads = [...tmp.querySelectorAll('h2')]; heads.forEach((h, i) => h.id = h.id || 'm' + (i + 1));
+  const rel = GG_POSTS.filter(x => x !== p).slice(0, 3);
+  document.getElementById('main').innerHTML = `
+  <section class="sec-sm" style="padding-bottom:0"><div class="wrap" style="max-width:1120px">
+    <div class="crumb" style="color:var(--muted)"><a href="index.html">Trang chủ</a><span>/</span><a href="kien-thuc.html">Kiến thức</a><span>/</span><a href="kien-thuc.html?cm=${encodeURIComponent(p.cat)}">${esc(p.cat)}</a></div>
+  </div></section>
+  <section class="sec" style="padding-top:20px"><div class="wrap two-col" style="max-width:1120px">
+    <article class="article">
+      <span class="eyebrow">${esc(p.cat)}</span>
+      <h1 style="font-size:clamp(1.8rem,3vw,2.6rem)">${esc(p.title)}</h1>
+      <p style="margin:16px 0;font-size:.85rem">Global Galaxy Editorial · ${new Date(p.date).toLocaleDateString('vi-VN')} · <span class="demo-flag">Bài mẫu</span></p>
+      <img src="${p.img}" alt="${esc(p.title)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin:10px 0 6px">
+      ${heads.length > 2 ? `<nav class="toc"><b>Nội dung bài</b>${heads.map(h => `<a href="#${h.id}">${esc(h.textContent)}</a>`).join('')}</nav>` : ''}
+      ${tmp.innerHTML}
+      <div class="note-box" style="margin-top:36px"><b>Cần danh mục cho dự án của bạn?</b> Gửi số phòng và hạng sao, chúng tôi gợi ý danh mục và báo giá.<br><button class="btn btn-gold btn-sm" style="margin-top:12px" data-quote="Từ bài: ${esc(p.title)}">Gửi danh mục dự án</button></div>
+    </article>
+    <aside class="aside-card">
+      <span class="eyebrow">Liên quan</span>
+      <b style="font-family:var(--head);font-size:.85rem">Danh mục sản phẩm</b>
+      ${GG_CATS.slice(0, 4).map(c => `<a class="link-arrow" style="display:flex;margin-top:10px;border:0" href="san-pham.html?dm=${c.id}">${esc(c.name)} <span class="arrow">→</span></a>`).join('')}
+      <b style="font-family:var(--head);font-size:.85rem;display:block;margin-top:22px">Dự án tham khảo</b>
+      ${GG_PROJECTS.slice(0, 2).map(x => `<a style="display:block;margin-top:10px;font-size:.88rem;color:var(--muted)" href="du-an-chi-tiet.html?slug=${x.slug}">${esc(x.name)}</a>`).join('')}
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:24px" data-quote="Từ bài: ${esc(p.title)}">Nhận tư vấn</button>
+    </aside>
+  </div></section>
+  <section class="sec bg-ivory"><div class="wrap"><div class="sec-head"><span class="eyebrow">Đọc tiếp</span><h2>Bài viết liên quan</h2></div><div class="grid g3">${rel.map(ggPostCard).join('')}</div></div></section>`;
+  ggReveal();
+})();
+</script>
+</body>
+</html>

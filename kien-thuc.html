@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kiến thức về thiết bị & vận hành khách sạn | Global Galaxy</title>
+<meta name="description" content="Kinh nghiệm lựa chọn, setup và sử dụng thiết bị khách sạn, amenities, F&B, housekeeping và sản phẩm theo yêu cầu.">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="blog">
+<div id="site-header"></div>
+<main>
+<section class="phero short"><img class="bg" src="img/brand/ai-ban-lam-viec.webp" alt=""><div class="wrap">
+  <div class="crumb"><a href="index.html">Trang chủ</a><span>/</span>Kiến thức</div>
+  <span class="eyebrow">Kiến thức</span>
+  <h1>Kiến thức về thiết bị & vận hành khách sạn</h1>
+  <p>Kinh nghiệm lựa chọn, setup và sử dụng thiết bị khách sạn, amenities, F&B, housekeeping và sản phẩm theo yêu cầu.</p>
+  <div style="max-width:520px"><input class="inp" id="bq" type="search" placeholder="Tìm bài viết…" aria-label="Tìm bài viết"></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="chips" id="bcats" style="margin-bottom:36px"></div>
+  <div id="bfeature"></div>
+  <div class="grid g3" id="blist"></div>
+  <p class="src" style="text-align:center;margin-top:36px">Các bài trên là bài mẫu để duyệt bố cục. Đội Global Galaxy viết và đăng bài thật trong trang quản trị.</p>
+</div></section>
+<section class="cta-band"><img src="img/brand/ai-setup-phong.webp" alt="" loading="lazy"><div class="wrap">
+  <div><h2>Có câu hỏi về setup hoặc vận hành khách sạn?</h2><p>Gửi câu hỏi — đội tư vấn trả lời trực tiếp.</p></div>
+  <div class="ctas"><button class="btn btn-gold" data-quote="Câu hỏi tư vấn">Đặt câu hỏi <span class="arrow">→</span></button></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="data/site.js"></script><script src="data/products.js"></script><script src="data/posts.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  let cat = new URLSearchParams(location.search).get('cm') || '', q = '';
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+  function draw() {
+    document.getElementById('bcats').innerHTML = ['', ...GG_POST_CATS].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${c || 'Tất cả'}</button>`).join('');
+    const list = GG_POSTS.filter(p => (!cat || p.cat === cat) && (!q || norm(p.title + ' ' + p.excerpt).includes(norm(q))));
+    const f = !cat && !q ? list.find(p => p.featured) : null;
+    document.getElementById('bfeature').innerHTML = f ? `<a class="post post-feature rv" href="bai-viet.html?slug=${f.slug}"><div class="img"><img src="${f.img}" alt="${esc(f.title)}"></div><div class="body"><span class="cat-l">Nổi bật · ${esc(f.cat)}</span><h3>${esc(f.title)}</h3><p>${esc(f.excerpt)}</p><span class="link-arrow" style="align-self:flex-start;margin-top:10px">Đọc bài <span class="arrow">→</span></span></div></a>` : '';
+    const rest = list.filter(p => p !== f);
+    document.getElementById('blist').innerHTML = rest.length ? rest.map(ggPostCard).join('') : (f ? '' : '<div class="empty" style="grid-column:1/-1">Chưa có bài trong chuyên mục này.</div>');
+    ggReveal();
+  }
+  document.getElementById('bcats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; draw(); } });
+  document.getElementById('bq').addEventListener('input', e => { q = e.target.value.trim(); draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

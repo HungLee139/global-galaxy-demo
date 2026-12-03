@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dự án khách sạn & resort | Global Galaxy</title>
+<meta name="description" content="Các dự án cung ứng thiết bị khách sạn, amenities, đồ phòng cho khách sạn & resort tại Nha Trang, Hạ Long, Sa Pa, Đà Nẵng, Móng Cái…">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="projects">
+<div id="site-header"></div>
+<main>
+<section class="phero"><img class="bg" src="img/hs/da-regalia-1.webp" alt=""><div class="wrap">
+  <div class="crumb"><a href="index.html">Trang chủ</a><span>/</span>Dự án</div>
+  <span class="eyebrow">Dự án</span>
+  <h1>Dự án khách sạn & resort</h1>
+  <p>Các dự án cung ứng thiết bị khách sạn, amenities, đồ phòng, F&B, housekeeping và sản phẩm thiết kế theo yêu cầu.</p>
+  <div class="ctas"><a href="#ds" class="btn btn-gold">Xem dự án <span class="arrow">→</span></a><button class="btn btn-ghost" data-quote="Trao đổi dự án mới">Trao đổi dự án mới</button></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Dự án nổi bật</span><h2>Quy mô lớn, nhiều hạng mục</h2></div>
+  <div id="feature"></div>
+</div></section>
+
+<section class="sec bg-ivory" id="ds"><div class="wrap">
+  <div class="split-head">
+    <div class="sec-head"><span class="eyebrow">Tất cả dự án</span><h2 id="ds-count">Danh sách dự án</h2></div>
+    <div class="chips" id="pf"></div>
+  </div>
+  <div class="grid g3" id="plist"></div>
+</div></section>
+
+<section class="cta-band"><img src="img/hs/da-anamandara-1.webp" alt="" loading="lazy"><div class="wrap">
+  <div class="rv"><h2>Cần tư vấn danh mục cho dự án của bạn?</h2><p>Kể ngắn về dự án — chúng tôi gợi ý hạng mục và gửi báo giá.</p></div>
+  <div class="ctas rv"><button class="btn btn-gold" data-quote="Trao đổi dự án mới">Gửi nhu cầu tư vấn <span class="arrow">→</span></button><a class="btn btn-ghost" href="tel:0989346628">Gọi hotline</a></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="data/site.js"></script><script src="data/products.js"></script><script src="data/projects.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const f = GG_PROJECTS[0];
+  document.getElementById('feature').innerHTML = `
+    <a class="proj-feature rv" href="du-an-chi-tiet.html?slug=${f.slug}"><img src="${f.img[0]}" alt="${esc(f.name)}">
+      <div class="body"><span class="eyebrow">${esc(f.loc)}</span><h3>${esc(f.name)}</h3><p>${esc(f.scope)} cho khách sạn ${esc(f.rooms)} tại trung tâm Nha Trang.</p>
+        <div class="facts"><div><small>Quy mô</small><b>${esc(f.rooms)}</b></div><div><small>Loại hình</small><b>${esc(f.type)}</b></div><div><small>Hạng mục</small><b>${f.tags.join(' · ')}</b></div><div><small>Địa điểm</small><b>${esc(f.loc)}</b></div></div>
+        <span class="link-arrow" style="color:#fff;align-self:flex-start">Xem case study <span class="arrow">→</span></span></div></a>
+    <div class="grid g3">${GG_PROJECTS.filter(p => p.featured && p !== f).map(ggProjectCard).join('')}</div>`;
+  const filters = ['Tất cả', 'Khách sạn', 'Resort', 'Khu du lịch', 'Setup mới', 'Amenities', 'Đồ phòng'];
+  let cur = 'Tất cả';
+  function draw() {
+    const list = GG_PROJECTS.filter(p => cur === 'Tất cả' || p.type === cur || p.tags.includes(cur));
+    document.getElementById('pf').innerHTML = filters.map(x => `<button class="chip ${x === cur ? 'on' : ''}" data-f="${x}">${x}</button>`).join('');
+    document.getElementById('plist').innerHTML = list.map(ggProjectCard).join('');
+    document.getElementById('ds-count').textContent = list.length + ' dự án';
+    ggReveal();
+  }
+  document.getElementById('pf').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { cur = b.dataset.f; draw(); } });
+  draw();
+})();
+</script>
+</body>
+</html>

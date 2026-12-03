@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chi tiết sản phẩm | Global Galaxy</title>
+<meta name="description" content="Thông số sản phẩm khách sạn, tuỳ chọn in logo/OEM và yêu cầu báo giá.">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="products">
+<div id="site-header"></div>
+<main>
+<section class="sec-sm" style="padding-bottom:0"><div class="wrap"><div class="crumb" id="crumb" style="color:var(--muted)"></div></div></section>
+<section class="sec" style="padding-top:28px"><div class="wrap pd" id="pd"></div></section>
+<section class="sec bg-ivory"><div class="wrap">
+  <div class="split-head"><div class="sec-head"><span class="eyebrow">Cùng nhóm</span><h2>Sản phẩm liên quan</h2></div><a class="link-arrow" id="more-link" href="san-pham.html">Xem cả nhóm <span class="arrow">→</span></a></div>
+  <div class="pgrid" id="related" style="grid-template-columns:repeat(4,1fr)"></div>
+</div></section>
+<section class="cta-band"><img src="img/hs/kv-phong.webp" alt="" loading="lazy"><div class="wrap">
+  <div><h2>Cần báo giá trọn gói cho cả phòng?</h2><p>Gửi danh sách hạng mục, chúng tôi gom một báo giá.</p></div>
+  <div class="ctas"><button class="btn btn-gold" data-quote>Gửi yêu cầu báo giá <span class="arrow">→</span></button></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="data/site.js"></script><script src="data/products.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const ma = new URLSearchParams(location.search).get('ma');
+  const p = GG_PRODUCTS.find(x => x.ma === ma) || GG_PRODUCTS[0];
+  const c = GG_CATS.find(x => x.id === p.dm);
+  document.title = `${p.ten} — mã ${p.ma} | Global Galaxy`;
+  document.querySelector('meta[name=description]').content = `${p.ten} (mã ${p.ma}) — ${c.name} cho khách sạn. Hỗ trợ in logo/OEM, nhận báo giá theo số lượng.`;
+  document.getElementById('crumb').innerHTML = `<a href="index.html">Trang chủ</a><span>/</span><a href="san-pham.html">Sản phẩm</a><span>/</span><a href="san-pham.html?dm=${c.id}">${esc(c.name)}</a><span>/</span>${esc(p.ten)}`;
+  const rows = [['Mã sản phẩm', p.ma], ['Danh mục', c.name], ['Nhóm', p.nhom], ...p.tt];
+  const oem = ['Bộ đồ phòng da & resin', 'Bộ phụ kiện phòng tắm', 'Biển số bàn ăn', 'Biển chỉ dẫn', 'Gạt tàn', 'Móc & giá treo đồ'].includes(p.nhom);
+  document.getElementById('pd').innerHTML = `
+    <div class="pd-img"><img src="${p.anh}" alt="${esc(p.ten)} — mã ${p.ma}"></div>
+    <div>
+      <span class="code">MÃ ${p.ma}</span>
+      <h1>${esc(p.ten)}</h1>
+      <p>${esc(p.ten)} thuộc nhóm ${esc(p.nhom.toLowerCase())}, dùng cho ${esc(c.name.toLowerCase())}. Mẫu, màu và quy cách có thể điều chỉnh theo tiêu chuẩn từng khách sạn.</p>
+      <table class="spec-table">${rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}
+        <tr><th>MOQ</th><td>Liên hệ (theo mẫu & tuỳ chọn logo)</td></tr></table>
+      ${oem ? `<span class="eyebrow">Tuỳ chọn thiết kế riêng</span><div class="oem-list"><div>${GGI.check}In / dập logo khách sạn</div><div>${GGI.check}Đổi màu theo concept</div><div>${GGI.check}Đồng bộ cả bộ room set</div><div>${GGI.check}Làm mẫu trước khi sản xuất</div></div>` : ''}
+      <div class="ctas"><button class="btn btn-gold" data-quote="${esc(p.ten)} (mã ${p.ma})">Nhận báo giá sản phẩm này <span class="arrow">→</span></button><a class="btn btn-line" href="tel:${GG.hotlines[0].tel}">Gọi ${GG.hotlines[0].show}</a></div>
+      <div class="note-box">Không hiển thị giá công khai: giá phụ thuộc số lượng, tuỳ chọn logo và tiến độ giao. Form báo giá tự ghi lại mã sản phẩm bạn đang xem.</div>
+    </div>`;
+  const rel = GG_PRODUCTS.filter(x => x.nhom === p.nhom && x.ma !== p.ma).slice(0, 4);
+  const fill = rel.length < 4 ? GG_PRODUCTS.filter(x => x.dm === p.dm && x.nhom !== p.nhom).slice(0, 4 - rel.length) : [];
+  document.getElementById('related').innerHTML = rel.concat(fill).map(x => `<article class="pcard"><a class="img" href="san-pham-chi-tiet.html?ma=${x.ma}"><img src="${x.anh}" alt="${esc(x.ten)}" loading="lazy"></a><div class="body"><span class="code">MÃ ${x.ma}</span><h3><a href="san-pham-chi-tiet.html?ma=${x.ma}">${esc(x.ten)}</a></h3><div class="acts"><a href="san-pham-chi-tiet.html?ma=${x.ma}">Chi tiết</a><button data-quote="${esc(x.ten)} (mã ${x.ma})">Báo giá</button></div></div></article>`).join('');
+  document.getElementById('more-link').href = `san-pham.html?dm=${p.dm}&nhom=${encodeURIComponent(p.nhom)}`;
+})();
+</script>
+</body>
+</html>

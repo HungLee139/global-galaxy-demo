@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dự án | Global Galaxy</title>
+<meta name="description" content="Case study dự án cung ứng cho khách sạn & resort của Global Galaxy.">
+<link rel="icon" href="img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="projects">
+<div id="site-header"></div>
+<main id="main"></main>
+<div id="site-footer"></div>
+<script src="data/site.js"></script><script src="data/products.js"></script><script src="data/projects.js"></script><script src="data/posts.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  const slug = new URLSearchParams(location.search).get('slug');
+  const p = GG_PROJECTS.find(x => x.slug === slug) || GG_PROJECTS[0];
+  document.title = `${p.name} — ${p.scope} | Global Galaxy`;
+  const others = GG_PROJECTS.filter(x => x !== p && (x.type === p.type || x.tags.some(t => p.tags.includes(t)))).slice(0, 3);
+  const isSetup = p.tags.includes('Setup mới');
+  const prodCats = isSetup ? ['do-phong', 'phong-tam', 'do-vai'] : ['amenities', 'phong-tam', 'housekeeping'];
+  document.getElementById('main').innerHTML = `
+  <section class="phero"><img class="bg" src="${p.img[0]}" alt=""><div class="wrap">
+    <div class="crumb"><a href="index.html">Trang chủ</a><span>/</span><a href="du-an.html">Dự án</a><span>/</span>${esc(p.short)}</div>
+    <span class="eyebrow">${esc(p.type)} · ${esc(p.loc)}</span><h1>${esc(p.name)}</h1>
+    <p>${esc(p.scope)}.</p>
+  </div></section>
+  <div class="wrap"><div class="facts-bar">
+    <div><small>Loại hình</small><b>${esc(p.type)}</b></div>
+    <div><small>Quy mô</small><b>${esc(p.rooms || 'Đang cập nhật')}</b></div>
+    <div><small>Hạng mục</small><b>${p.tags.map(esc).join(' · ')}</b></div>
+    <div><small>Địa điểm</small><b>${esc(p.loc)}</b></div>
+  </div></div>
+  <section class="sec"><div class="wrap two-col">
+    <article class="article">
+      <p class="callout"><b>Ghi chú demo:</b> khung case study gồm Bối cảnh → Phạm vi cung cấp → Giải pháp & triển khai → Kết quả. Nội dung từng mục do Global Galaxy viết từ dự án thật; mục nào chưa có dữ liệu sẽ được ẩn.</p>
+      <h2>Bối cảnh & yêu cầu</h2>
+      <p>${esc(p.name)} là ${esc(p.type.toLowerCase())} ${p.rooms ? 'quy mô ' + esc(p.rooms) + ' ' : ''}tại ${esc(p.addr)}. [Nội dung cần bổ sung: giai đoạn dự án, tiêu chuẩn thương hiệu, yêu cầu về tiến độ.]</p>
+      <h2>Phạm vi cung cấp</h2>
+      <ul><li>${esc(p.scope)}</li>${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <h2>Hình ảnh dự án</h2>
+      <div class="gallery">${p.img.map(i => `<figure data-zoom="${i}"><img src="${i}" alt="${esc(p.name)}" loading="lazy"></figure>`).join('')}</div>
+      <p style="font-size:.82rem">Ảnh tạm lấy từ hồ sơ năng lực — sẽ thay bằng ảnh nghiệm thu khi được khách sạn đồng ý.</p>
+      <h2>Giải pháp & quá trình triển khai</h2>
+      <p>[Nội dung cần bổ sung: tư vấn chủng loại, làm mẫu/duyệt logo, kiểm soát chất lượng, lịch giao hàng.]</p>
+      <h2>Kết quả</h2>
+      <p>[Nội dung cần bổ sung: hạng mục hoàn thành, số lượng giao, phản hồi khách hàng nếu được phép công bố.]</p>
+    </article>
+    <aside class="aside-card">
+      <span class="eyebrow">Dự án tương tự?</span>
+      <h3>Cần tư vấn danh mục cho dự án của bạn?</h3>
+      <p style="font-size:.9rem;margin-bottom:18px">Form tự ghi nhận bạn đang tham chiếu dự án ${esc(p.short)}.</p>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" data-quote="Dự án tương tự ${esc(p.short)}">Gửi nhu cầu tư vấn</button>
+      <a class="btn btn-line" style="width:100%;justify-content:center;margin-top:10px" href="tel:${GG.hotlines[0].tel}">Gọi ${GG.hotlines[0].show}</a>
+      <div style="margin-top:26px;border-top:1px solid var(--line);padding-top:18px"><b style="font-family:var(--head);font-size:.85rem">Sản phẩm liên quan</b>
+        ${prodCats.map(id => { const c = GG_CATS.find(x => x.id === id); return `<a class="link-arrow" style="display:flex;margin-top:12px;border:0" href="san-pham.html?dm=${id}">${esc(c.name)} <span class="arrow">→</span></a>`; }).join('')}
+        <b style="font-family:var(--head);font-size:.85rem;display:block;margin-top:20px">Bài viết liên quan</b>
+        ${GG_POSTS.slice(0, 2).map(x => `<a style="display:block;margin-top:10px;font-size:.88rem;color:var(--muted)" href="bai-viet.html?slug=${x.slug}">${esc(x.title)}</a>`).join('')}
+      </div>
+    </aside>
+  </div></section>
+  <section class="sec bg-ivory"><div class="wrap">
+    <div class="split-head"><div class="sec-head"><span class="eyebrow">Xem thêm</span><h2>Dự án tương tự</h2></div><a class="link-arrow" href="du-an.html">Tất cả dự án <span class="arrow">→</span></a></div>
+    <div class="grid g3">${others.map(ggProjectCard).join('')}</div>
+  </div></section>`;
+  ggReveal();
+})();
+</script>
+</body>
+</html>
